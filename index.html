@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House Price Prediction</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      color: #111827;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
+      padding: 32px;
+      max-width: 520px;
+      width: 100%;
+    }
+    h1 {
+      margin-top: 0;
+      margin-bottom: 16px;
+      font-size: 28px;
+      text-align: center;
+    }
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    label {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      background: #3b82f6;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #2563eb;
+    }
+    .result {
+      margin-top: 24px;
+      padding: 18px;
+      border-radius: 12px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      font-size: 18px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>House Price Prediction</h1>
+    <p>Enter house features below and click <strong>Predict</strong> to see the estimated sale price.</p>
+    <form id="prediction-form">
+      <div class="field">
+        <label for="grLivArea">Ground Living Area (GrLivArea)</label>
+        <input id="grLivArea" name="grLivArea" type="number" min="0" step="1" required placeholder="e.g. 1710" />
+      </div>
+      <div class="field">
+        <label for="bedrooms">Bedrooms Above Ground (BedroomAbvGr)</label>
+        <input id="bedrooms" name="bedrooms" type="number" min="0" step="1" required placeholder="e.g. 3" />
+      </div>
+      <div class="field">
+        <label for="fullBath">Full Bathrooms (FullBath)</label>
+        <input id="fullBath" name="fullBath" type="number" min="0" step="1" required placeholder="e.g. 2" />
+      </div>
+      <div class="field">
+        <label for="halfBath">Half Bathrooms (HalfBath)</label>
+        <input id="halfBath" name="halfBath" type="number" min="0" step="1" required placeholder="e.g. 1" />
+      </div>
+      <div class="field">
+        <label for="totRmsAbvGrd">Total Rooms Above Ground (TotRmsAbvGrd)</label>
+        <input id="totRmsAbvGrd" name="totRmsAbvGrd" type="number" min="0" step="1" required placeholder="e.g. 8" />
+      </div>
+      <button type="submit">Predict</button>
+    </form>
+    <div id="prediction-result" class="result" style="display:none;"></div>
+  </div>
+
+  <script>
+    const coefficients = {
+      intercept: 44265.06557633661,
+      GrLivArea: 103.36922551610476,
+      BedroomAbvGr: -29594.41879539378,
+      FullBath: 30095.115007380035,
+      HalfBath: 3569.9001819078176,
+      TotRmsAbvGrd: 2511.066628727942
+    };
+
+    const form = document.getElementById('prediction-form');
+    const resultDiv = document.getElementById('prediction-result');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const grLivArea = Number(document.getElementById('grLivArea').value);
+      const bedrooms = Number(document.getElementById('bedrooms').value);
+      const fullBath = Number(document.getElementById('fullBath').value);
+      const halfBath = Number(document.getElementById('halfBath').value);
+      const totRmsAbvGrd = Number(document.getElementById('totRmsAbvGrd').value);
+
+      const predictedPrice = coefficients.intercept
+        + coefficients.GrLivArea * grLivArea
+        + coefficients.BedroomAbvGr * bedrooms
+        + coefficients.FullBath * fullBath
+        + coefficients.HalfBath * halfBath
+        + coefficients.TotRmsAbvGrd * totRmsAbvGrd;
+
+      resultDiv.style.display = 'block';
+      resultDiv.innerHTML = `Estimated Sale Price: <strong>$${predictedPrice.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}</strong>`;
+    });
+  </script>
+</body>
+</html>
